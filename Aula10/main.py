@@ -15,12 +15,13 @@ from flask_login import (
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'MALHADAO_DO_NORDESTE'
 
-# Configuração do Swagger
 app.config['SWAGGER'] = {
-    'title': 'Minha API Flask',
-    'uiversion': 1
+    # set to True so instead of
+    # $ref: '#/definitions/alert'
+    # we get
+    # $ref: '#/definitions/index_post_alert'
+    'produce_examples': True
 }
-
 swagger = Swagger(app)
 
 login_manager = LoginManager()
@@ -37,26 +38,6 @@ Session = sessionmaker(bind=engine)
 
 @login_manager.user_loader
 def load_user(user_id):
-    """
-    Lista todos os usuários
-    ---
-    tags:
-      - Usuários
-    responses:
-      200:
-        description: Lista de usuários
-        schema:
-          type: array
-          items:
-            type: object
-            properties:
-              id:
-                type: integer
-              nome:
-                type: string
-              email:
-                type: string
-    """
     session = Session()
     return session.get(Usuario.Usuario, int(user_id))
 
@@ -133,8 +114,6 @@ from controllers.UsuarioController import *
 from controllers.PacienteController import *
 from controllers.TipoMaterialController import *
 from controllers.UsuarioControllerRest import *
-
-
 
 
 if __name__ == "__main__":

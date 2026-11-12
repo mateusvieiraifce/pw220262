@@ -26,7 +26,7 @@ def users_all():
                 type: string
               usuario:
                 type: string
-             senha:
+              senha:
                 type: string
     """
     try:
