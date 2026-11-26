@@ -1,0 +1,51 @@
+{% extends "menuPage.html"%}
+{% block css %}
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='crud.css') }}">
+{% endblock %}
+{% block content %}
+<div class="container">
+  <h1> {{ "Edição" if usuario else "Cadastro" }} de Contas </h1>
+
+<form action="{{ url_for('salvar_contas') }}" method="post">
+		<div class="_baixo_body">
+        <main class="login-card">
+        <div>
+			<label for="descricao">Descrição:</label>
+			<input type="text" id="descricao" name="descricao" required value="{{ obg.descricao if obg else '' }}">
+		</div>
+
+		<div>
+			<label for="id_fornecedor">Fornecedor:</label>
+			<select id="select" class="select" name="id_fornecedor" required>
+				{% for fornecedor in allF %}
+					<option value="{{ fornecedor.id }}" {{ "selected" if obg and obg.id_fornecedor == fornecedor.id else "" }}>
+						{{ fornecedor.razao_social }}
+					</option>
+				{% endfor %}
+			</select>
+		</div>
+
+		<div>
+			<label for="valor">Valor:</label>
+			<input type="number" id="valor" name="valor" required value="{{ obg.valor if obg else '' }}" step="0.01">
+		</div>
+
+		<div>
+			<label for="vencimento">Vencimento:</label>
+			<input type="date" id="vencimento" name="vencimento" required value="{{ obg.vencimento.strftime('%Y-%m-%d')  if obg else '' }}">
+		</div>
+
+		{% if not obg %}
+
+		{% else %}
+			<input type="hidden" name="id" value="{{ obg.id }}">
+				
+		{% endif %}
+
+    <button type="submit">Cadastrar</button>    
+    </main>
+        </div>
+</form>
+
+</div>
+{% endblock %}

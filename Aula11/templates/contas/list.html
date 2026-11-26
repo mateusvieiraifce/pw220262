@@ -1,0 +1,60 @@
+{% extends "menuPage.html" %}
+
+{% block css %}
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='tabela.css') }}">
+{% endblock %}
+
+{% block content %}
+    
+    <div class="_baixo_body" >
+     <main class="login-card" style="width: 100%;">
+        <h2> Lista de Contas</h2>
+         <div style="width: 80px; padding-bottom: 5px;">
+            <form action="{{url_for('cadastro_contas')}}" method="get">
+                <button type="submit">Novo</button>
+            </form>
+         </div>
+         <table class="tabela-customizada" style="width: 100%;">
+
+            <thead>
+                <td>Descrição</td>
+                <td>Valor</td>
+                <td>Fornecedor</td>
+                <td>Vencimento</td>
+            </thead>
+            {%
+            for conta in contas
+            %}
+            <tr>
+                
+                <td>
+                    {{
+                    conta.descricao
+                    }}
+                </td>
+                <td>
+                    {{ "R${:,.2f}".format(conta.valor) }}
+                </td>
+
+                <td>
+                    {{
+                    conta.fornecedor.razao_social if conta.fornecedor else ''
+                    }}
+                </td>
+
+                <td>
+                   {{ conta.vencimento.strftime('%d/%m/%Y') if conta.vencimento else '' }}
+                </td>
+                <td> <a href="{{ url_for('deletar_contas', id=conta.id) }}"> Excluir</a> </td>
+                <td><a href="{{ url_for('pre_editar_contas', id=conta.id) }}"> Editar</a> </td>
+            </tr>
+
+
+            {% endfor %}
+
+        </table>
+        
+    </main>
+    </div>
+     
+{% endblock %}
