@@ -11,4 +11,8 @@ class Fornecedor(Base):
     endereco = Column(String(300))
     tel = Column(String(20))
     email = Column(String(50))
+    cep = Column(String(300))
+    bairro = Column(String(100))
+    cidade = Column(String(100))
+    estado = Column(String(30))
     

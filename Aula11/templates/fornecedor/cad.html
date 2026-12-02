@@ -1,0 +1,182 @@
+{% extends "menuPage.html"%}
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='crud.css') }}">
+{% endblock %}
+{% block content %}
+
+<script>
+
+	function mascararCNPJ(valor) {
+  return valor
+    .replace(/\D/g, "") // Remove tudo que não é dígito
+    .slice(0, 14) // Limita a 14 caracteres
+    .replace(/^(\d{2})(\d)/, "$1.$2")
+    .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
+    .replace(/\.(\d{3})(\d)/, ".$1/$2")
+    .replace(/(\d{4})(\d)/, "$1-$2");
+}
+
+	function mascararTelefone(valor) {
+		let digitos = valor.replace(/\D/g, "").slice(0, 11);
+
+		if (digitos.length === 0) return "";
+		if (digitos.length <= 2) return `(${digitos}`;
+		if (digitos.length <= 6) return `(${digitos.slice(0, 2)}) ${digitos.slice(2)}`;
+
+		if (digitos.length <= 10) {
+			return `(${digitos.slice(0, 2)}) ${digitos.slice(2, 6)}-${digitos.slice(6)}`;
+		}
+
+		return `(${digitos.slice(0, 2)}) ${digitos.slice(2, 7)}-${digitos.slice(7)}`;
+	}
+
+	function mascaraCEP(valor) {
+  return valor
+    .replace(/\D/g, "")
+    .slice(0, 8)
+    .replace(/^(\d{5})(\d)/, "$1-$2");
+}
+
+	async function callVIa() {
+		var cep = document.getElementById("cep").value
+		let url = "https://viacep.com.br/ws/" + cep + "/json/";
+		try {
+			const ceprep = await fetch(url);
+			if (ceprep) {
+				const body = await ceprep.json()
+				console.log(body)
+				document.getElementById("endereco").setAttribute("value", body.logradouro)
+				document.getElementById("bairro").setAttribute("value", body.bairro)
+				document.getElementById("cidade").setAttribute("value", body.localidade)
+				document.getElementById("estado").setAttribute("value", body.estado)
+			} else {
+				alert("Cep nao existe!")
+				document.getElementById("endereco").setAttribute("value", "")
+				document.getElementById("bairro").setAttribute("value", "")
+				document.getElementById("cidade").setAttribute("value", "")
+				document.getElementById("estado").setAttribute("value", "")
+			}
+		}
+		catch {
+			alert("Cep nao existe!")
+			document.getElementById("endereco").setAttribute("value", "")
+			document.getElementById("bairro").setAttribute("value", "")
+			document.getElementById("cidade").setAttribute("value", "")
+			document.getElementById("estado").setAttribute("value", "")
+
+		}
+
+
+	}
+
+	
+
+</script>
+
+<div class="container">
+	<h1> {{ "Edição" if usuario else "Cadastro" }} de Fornecedores </h1>
+
+	<form action="{{url_for('salvar_fornecedor')}}" method="post" style="display: flex;">
+		<div style="width: 100%; display: flex; flex-wrap: wrap; gap: 20px;">
+
+			<div>
+				<label for="usuario">CNPJ:</label>
+				<input type="text" id="cnpj" name="cnpj" required
+					value="{{ usuario.cnpj if usuario else '' }}">
+			</div>
+
+			<div>
+				<label for="nome">Fantasia:</label>
+				<input type="text" id="fantasia" name="fantasia" required
+					value="{{ usuario.fantasia if usuario else '' }}">
+			</div>
+
+			<div>
+				<label for="usuario">Razão Social:</label>
+				<input type="text" id="razao_social" name="razao_social" required
+					value="{{ usuario.razao_social if usuario else '' }}">
+			</div>
+
+			
+
+			<div>
+				<label for="usuario">IE:</label>
+				<input type="text" id="IE" name="ie" required value="{{ usuario.IE if usuario else '' }}">
+			</div>
+
+			<div>
+				<label for="usuario">CEP</label>
+				<input type="text" id="cep" name="cep" required value="{{ usuario.cep if usuario else '' }}"
+					onblur="callVIa()">
+			</div>
+
+			<div>
+				<label for="usuario">Rua</label>
+				<input type="text" id="endereco" name="endereco" required
+					value="{{ usuario.endereco if usuario else '' }}">
+			</div>
+			<div>
+				<label for="usuario">Bairro</label>
+				<input type="text" id="bairro" name="bairro" required value="{{ usuario.bairro if usuario else '' }}">
+			</div>
+
+			<div>
+				<label for="usuario">Cidade</label>
+				<input type="text" id="cidade" name="cidade" required value="{{ usuario.cidade if usuario else '' }}">
+			</div>
+
+			<div>
+				<label for="usuario">Estado</label>
+				<input type="text" id="estado" name="estado" required value="{{ usuario.estado if usuario else '' }}">
+			</div>
+
+
+			<div>
+				<label for="usuario">Telefone</label>
+				<input type="text" id="telefone" name="telefone" required
+					value="{{ usuario.tel if usuario else '' }}" >
+			</div>
+
+
+			<div>
+				<label for="usuario">Email</label>
+				<input type="email" id="email" name="email" required value="{{ usuario.email if usuario else '' }}">
+			</div>
+
+
+
+
+
+			{% if usuario %}
+			<input type="hidden" name="id" value="{{ usuario.id }}">
+			{% endif %}
+
+
+
+			<div style="width: fit-content; ">
+				<button type="submit">Cadastrar</button>
+			</div>
+		</div>
+	</form>
+
+</div>
+
+<script>
+	document.getElementById("telefone").addEventListener("input", (e) => {
+    e.target.value = mascararTelefone(e.target.value);
+  });
+
+  const inputCep = document.getElementById("cep");
+inputCep.addEventListener("input", (e) => {
+  e.target.value = mascaraCEP(e.target.value);
+});
+
+ const inputCnpj = document.getElementById("cnpj");
+
+  inputCnpj.addEventListener("input", (e) => {
+    e.target.value = mascararCNPJ(e.target.value);
+  });
+
+</script>
+
+{% endblock %}

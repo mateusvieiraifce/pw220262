@@ -115,6 +115,7 @@ from controllers.PacienteController import *
 from controllers.TipoMaterialController import *
 from controllers.UsuarioControllerRest import *
 from controllers.ContasController import *
+from controllers.ForncedorController import *
 
 if __name__ == "__main__":
     #Base.metadata.drop_all(engine)
