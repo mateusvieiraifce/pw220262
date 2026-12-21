@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciar Livros</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+            background: #2563eb;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        .excluir {
+            background: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Gerenciamento de Livros</h1>
+
+        <a href="{{ url_for('livros.cadastrar') }}">+ Cadastrar Livro</a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Editora</th>
+                    <th>Ano</th>
+                    <th>Quantidade</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for livro in livros %}
+                <tr>
+                    <td>{{ livro.id }}</td>
+                    <td>{{ livro.titulo }}</td>
+                    <td>{{ livro.autor }}</td>
+                    <td>{{ livro.editora }}</td>
+                    <td>{{ livro.ano_publicacao }}</td>
+                    <td>{{ livro.quantidade }}</td>
+                   <td>
+    <a href="{{ url_for('livros.editar', id=livro.id) }}"
+       style="background: #16a34a;">
+        Editar
+    </a>
+
+    <a class="excluir"
+       href="{{ url_for('livros.excluir', id=livro.id) }}"
+       onclick="return confirm('Deseja excluir este livro?')">
+        Excluir
+    </a>
+</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">Nenhum livro cadastrado.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <br>
+        <a href="{{ url_for('inicio') }}">Voltar ao início</a>
+
+    </div>
+</body>
+</html>
